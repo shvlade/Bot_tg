@@ -19,7 +19,6 @@ class NotesDB:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        # Убираем DEFAULT CURRENT_TIMESTAMP - будем заполнять вручную
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS notes (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,7 +34,7 @@ class NotesDB:
         logger.info("База данных инициализирована")
 
     def _get_connection(self):
-        """Получаем соединение с базой"""
+
         return sqlite3.connect(self.db_path)
 
     def add_note(self, user_id: int, text: str, notify_at: Optional[str] = None) -> int:
@@ -43,7 +42,7 @@ class NotesDB:
         conn = self._get_connection()
         cursor = conn.cursor()
 
-        # Создаем timestamp вручную
+
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         try:

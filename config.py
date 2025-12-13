@@ -17,9 +17,6 @@ class Config:
     # Настройки базы данных
     DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///bot.db")
 
-    # Настройки вебхука (для продакшена)
-    WEBHOOK_URL = os.getenv("WEBHOOK_URL", "")
-    WEBHOOK_PORT = int(os.getenv("WEBHOOK_PORT", 8443))
 
     @classmethod
     def validate(cls):

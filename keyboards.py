@@ -1,4 +1,3 @@
-# keyboards.py
 from telegram import (
     ReplyKeyboardMarkup,
     KeyboardButton,
